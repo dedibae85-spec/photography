@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dedi — Visual Storytelling & Photography | photography.dedibae.my.id</title>
-    <meta name="description" content="Official photography portfolio of Dedi. Capturing landscapes, street stories, portraits, and visual diaries across Taiwan & Indonesia with Fujifilm.">
+    <title>Dedi (@dbae_photostory) — Visual Storytelling & Photography</title>
+    <meta name="description" content="Official photography portfolio of Dedi (@dbae_photostory). Capturing landscapes, street stories, portraits, and visual diaries across Taiwan & Indonesia with Fujifilm.">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -78,12 +78,12 @@
 </head>
 <body class="antialiased selection:bg-goldaccent selection:text-obsidian">
 
-    <!-- NAVIGATION -->
+    <!-- NAVIGATION (Titik 1: Ikon Instagram selalu mudah diakses di pojok kanan atas) -->
     <nav class="fixed top-0 w-full z-40 bg-obsidian/85 backdrop-blur-md border-b border-slateborder/60 transition-all">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="#" class="flex flex-col">
                 <span class="font-serif text-2xl tracking-wider text-white font-semibold">DEDI<span class="text-goldaccent">.</span></span>
-                <span class="text-[10px] tracking-[0.25em] uppercase text-warmgray">Visual Archive</span>
+                <span class="text-[10px] tracking-[0.25em] uppercase text-warmgray">@dbae_photostory</span>
             </a>
 
             <!-- Desktop Menu -->
@@ -91,18 +91,25 @@
                 <a href="#gallery" class="hover:text-white transition">Portfolio</a>
                 <a href="#about" class="hover:text-white transition">About & Gear</a>
                 <a href="#services" class="hover:text-white transition">Services</a>
-                <a href="https://dedibae.my.id" target="_blank" class="hover:text-goldaccent transition flex items-center gap-1">
+                <a href="https://dedibae.my.id" target="_blank" rel="noopener noreferrer" class="hover:text-goldaccent transition flex items-center gap-1">
                     Academic Profile <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
             </div>
 
-            <a href="#booking" class="px-5 py-2.5 bg-white text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-goldaccent hover:text-obsidian transition">
-                Book Session
-            </a>
+            <div class="flex items-center gap-3">
+                <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
+                   aria-label="Instagram @dbae_photostory"
+                   class="p-2.5 border border-slateborder text-warmgray hover:text-goldaccent hover:border-goldaccent transition">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                </a>
+                <a href="#booking" class="px-5 py-2.5 bg-white text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-goldaccent hover:text-obsidian transition">
+                    Book Session
+                </a>
+            </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION (Titik 2: CTA langsung ke Instagram Journal) -->
     <header class="relative pt-32 pb-20 md:pt-44 md:pb-28 px-6 max-w-7xl mx-auto">
         <div class="max-w-3xl">
             <p class="text-goldaccent text-xs uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
@@ -119,8 +126,9 @@
                 <a href="#gallery" class="px-7 py-3.5 bg-goldaccent text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-white transition">
                     Explore Gallery
                 </a>
-                <a href="#booking" class="px-7 py-3.5 border border-slateborder text-white text-xs uppercase tracking-widest hover:border-goldaccent hover:text-goldaccent transition">
-                    Inquire & Book
+                <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
+                   class="px-7 py-3.5 border border-slateborder text-white text-xs uppercase tracking-widest hover:border-goldaccent hover:text-goldaccent transition flex items-center gap-2">
+                    <i data-lucide="instagram" class="w-4 h-4"></i> @dbae_photostory
                 </a>
             </div>
         </div>
@@ -147,6 +155,23 @@
         <!-- Dynamic Masonry Photo Container -->
         <div id="gallery-grid" class="masonry-grid">
             <!-- Photos injected dynamically via JavaScript -->
+        </div>
+
+        <!-- Titik 3: Editorial Instagram Strip di bawah galeri -->
+        <div class="mt-16 bg-charcoal border border-slateborder p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-xl">
+                <p class="text-goldaccent text-[11px] uppercase tracking-[0.25em] flex items-center gap-2">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Ongoing Visual Diary
+                </p>
+                <h3 class="font-serif text-2xl md:text-3xl text-white">Follow the daily frames on Instagram</h3>
+                <p class="text-sm text-warmgray font-light">
+                    See uncurated street snapshots, Fujifilm film simulation recipes, and visual stories from Taiwan and Indonesia at <strong class="text-white font-medium">@dbae_photostory</strong>.
+                </p>
+            </div>
+            <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
+               class="shrink-0 px-6 py-3.5 border border-goldaccent text-goldaccent text-xs font-semibold uppercase tracking-widest hover:bg-goldaccent hover:text-obsidian transition flex items-center gap-2">
+                Follow @dbae_photostory <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
         </div>
     </section>
 
@@ -191,6 +216,13 @@
                         </h4>
                         <p class="text-sm text-warmgray">Classic Chrome, Nostalgic Neg & Natural Light Grading</p>
                     </div>
+                </div>
+
+                <div class="pt-2">
+                    <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-goldaccent hover:text-white transition">
+                        <i data-lucide="instagram" class="w-4 h-4"></i> Connect on Instagram (@dbae_photostory)
+                    </a>
                 </div>
             </div>
         </div>
@@ -320,18 +352,21 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- FOOTER (Titik 4: Tautan Instagram bersama kontak utama) -->
     <footer class="border-t border-slateborder py-12 px-6 bg-obsidian">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
                 <span class="font-serif text-xl text-white font-semibold">DEDI<span class="text-goldaccent">.</span> Photography</span>
-                <p class="text-xs text-warmgray mt-1">&copy; 2026 Dedi. All photographs are copyright protected.</p>
+                <p class="text-xs text-warmgray mt-1">&copy; 2026 Dedi (@dbae_photostory). All photographs are copyright protected.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-6 text-xs uppercase tracking-widest text-warmgray">
-                <a href="https://dedibae.my.id" target="_blank" class="hover:text-white transition">Main Website</a>
+                <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="hover:text-goldaccent transition flex items-center gap-1.5">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+                </a>
+                <a href="https://dedibae.my.id" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Main Website</a>
                 <a href="mailto:dedibae85@gmail.com" class="hover:text-white transition">Email</a>
-                <a href="https://wa.me/6285255889883" target="_blank" class="hover:text-goldaccent transition">WhatsApp</a>
+                <a href="https://wa.me/6285255889883" target="_blank" rel="noopener noreferrer" class="hover:text-goldaccent transition">WhatsApp</a>
             </div>
         </div>
     </footer>
@@ -356,20 +391,24 @@
                     <p class="flex justify-between"><span>Camera:</span> <span id="lb-camera" class="text-white"></span></p>
                     <p class="flex justify-between"><span>Settings:</span> <span id="lb-exif" class="text-white"></span></p>
                 </div>
+
+                <div class="pt-3">
+                    <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
+                       class="text-[11px] uppercase tracking-widest text-goldaccent hover:text-white transition inline-flex items-center gap-1.5">
+                        <i data-lucide="instagram" class="w-3.5 h-3.5"></i> More on @dbae_photostory
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- JAVASCRIPT LOGIC & PHOTO DATABASE -->
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
         // =========================================================================
         // 1. DATABASE FOTO ANDA (EDIT BAGIAN INI UNTUK MENAMBAH / MENGGANTI FOTO)
         // =========================================================================
-        // Simpan foto Anda di folder GitHub: assets/photos/nama-foto.jpg
-        // Lalu ganti 'src' di bawah ini menjadi 'assets/photos/nama-foto.jpg'
         const photoPortfolio = [
             {
                 id: 1,
@@ -474,7 +513,6 @@
             });
         });
 
-        // Initial render
         renderGallery();
 
         // =========================================================================
