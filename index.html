@@ -1,7 +1,549 @@
-echo "# photography" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/dedibae85-spec/photography.git
-git push -u origin main
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedi — Visual Storytelling & Photography | photography.dedibae.my.id</title>
+    <meta name="description" content="Official photography portfolio of Dedi. Capturing landscapes, street stories, portraits, and visual diaries across Taiwan & Indonesia with Fujifilm.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        charcoal: '#141414',
+                        slateborder: '#262626',
+                        goldaccent: '#D4AF37',
+                        warmgray: '#A3A3A3'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F5F5F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Masonry Grid Layout */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid { column-count: 3; }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Image Protection */
+        img {
+            -webkit-user-drag: none;
+            user-select: none;
+            -moz-user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+</head>
+<body class="antialiased selection:bg-goldaccent selection:text-obsidian">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-40 bg-obsidian/85 backdrop-blur-md border-b border-slateborder/60 transition-all">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex flex-col">
+                <span class="font-serif text-2xl tracking-wider text-white font-semibold">DEDI<span class="text-goldaccent">.</span></span>
+                <span class="text-[10px] tracking-[0.25em] uppercase text-warmgray">Visual Archive</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.18em] text-warmgray">
+                <a href="#gallery" class="hover:text-white transition">Portfolio</a>
+                <a href="#about" class="hover:text-white transition">About & Gear</a>
+                <a href="#services" class="hover:text-white transition">Services</a>
+                <a href="https://dedibae.my.id" target="_blank" class="hover:text-goldaccent transition flex items-center gap-1">
+                    Academic Profile <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <a href="#booking" class="px-5 py-2.5 bg-white text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-goldaccent hover:text-obsidian transition">
+                Book Session
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-20 md:pt-44 md:pb-28 px-6 max-w-7xl mx-auto">
+        <div class="max-w-3xl">
+            <p class="text-goldaccent text-xs uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
+                <span class="w-8 h-[1px] bg-goldaccent inline-block"></span>
+                Hualien, Taiwan &bull; Palopo, Indonesia
+            </p>
+            <h1 class="font-serif text-5xl md:text-7xl font-normal leading-[1.1] text-white mb-6">
+                Framing quiet moments, light, and human stories.
+            </h1>
+            <p class="text-warmgray text-base md:text-lg font-light leading-relaxed max-w-2xl mb-10">
+                Personal visual journal and commissioned photography by Dedi. Capturing natural landscapes, candid street life, portraits, and academic milestones through Fujifilm optics.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#gallery" class="px-7 py-3.5 bg-goldaccent text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-white transition">
+                    Explore Gallery
+                </a>
+                <a href="#booking" class="px-7 py-3.5 border border-slateborder text-white text-xs uppercase tracking-widest hover:border-goldaccent hover:text-goldaccent transition">
+                    Inquire & Book
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PORTFOLIO GALLERY SECTION -->
+    <section id="gallery" class="py-16 px-6 max-w-7xl mx-auto border-t border-slateborder/60">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <h2 class="font-serif text-3xl md:text-4xl text-white mb-2">Selected Works</h2>
+                <p class="text-warmgray text-sm">Click any photograph to view full resolution, story, and camera EXIF data.</p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="filter-buttons" class="flex flex-wrap gap-2">
+                <button data-filter="All" class="filter-btn active px-4 py-2 text-xs uppercase tracking-widest bg-white text-obsidian font-medium transition">All</button>
+                <button data-filter="Landscape" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Landscape</button>
+                <button data-filter="Street & Urban" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Street & Urban</button>
+                <button data-filter="Portrait" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Portrait</button>
+                <button data-filter="Taiwan Diaries" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Taiwan Diaries</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Masonry Photo Container -->
+        <div id="gallery-grid" class="masonry-grid">
+            <!-- Photos injected dynamically via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ABOUT & FUJIFILM GEAR SECTION -->
+    <section id="about" class="py-24 px-6 bg-charcoal border-y border-slateborder/60">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5">
+                <div class="relative aspect-[4/5] overflow-hidden border border-slateborder bg-obsidian">
+                    <!-- Ganti URL gambar ini dengan foto profil Anda bersama kamera Fujifilm -->
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" 
+                         alt="Dedi with Fujifilm Camera" 
+                         class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-700">
+                    <div class="absolute bottom-4 left-4 bg-obsidian/80 backdrop-blur-sm px-4 py-2 border border-slateborder">
+                        <p class="text-[11px] uppercase tracking-widest text-goldaccent">Fujifilm X-Series System</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <p class="text-goldaccent text-xs uppercase tracking-[0.25em]">Behind The Lens</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-white leading-tight">
+                    Observing life between academic pursuits and quiet travels.
+                </h2>
+                <p class="text-warmgray leading-relaxed font-light">
+                    Beyond my work as a university lecturer and doctoral researcher in Taiwan, photography is how I slow down and document authentic human expressions, shifting coastal light, and cultural intersections between Taiwan and Indonesia.
+                </p>
+                <p class="text-warmgray leading-relaxed font-light">
+                    Shooting exclusively with <strong class="text-white font-medium">Fujifilm</strong>, I rely on its tactile controls and signature color science to deliver timeless, film-inspired tones straight from the frame.
+                </p>
+
+                <!-- Gear Specifications Box -->
+                <div class="pt-6 border-t border-slateborder grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-xs uppercase tracking-widest text-white mb-2 flex items-center gap-2">
+                            <i data-lucide="camera" class="w-4 h-4 text-goldaccent"></i> Primary System
+                        </h4>
+                        <p class="text-sm text-warmgray">Fujifilm X-Series Mirrorless Body & Prime / Zoom XF Lenses</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs uppercase tracking-widest text-white mb-2 flex items-center gap-2">
+                            <i data-lucide="aperture" class="w-4 h-4 text-goldaccent"></i> Aesthetic Signature
+                        </h4>
+                        <p class="text-sm text-warmgray">Classic Chrome, Nostalgic Neg & Natural Light Grading</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMISSIONED SERVICES & WHATSAPP BOOKING -->
+    <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <p class="text-goldaccent text-xs uppercase tracking-[0.25em] mb-3">Commissions & Collaborations</p>
+            <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Photography Services</h2>
+            <p class="text-warmgray text-sm leading-relaxed">
+                Available for private sessions, academic milestones, and event documentation in Hualien / Taiwan and Palopo / South Sulawesi (by schedule).
+            </p>
+        </div>
+
+        <!-- Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+            <!-- Package 1 -->
+            <div class="bg-charcoal border border-slateborder p-8 flex flex-col justify-between hover:border-goldaccent/60 transition">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-goldaccent">01 / Milestone</span>
+                    <h3 class="font-serif text-2xl text-white mt-2 mb-4">Graduation & Academic</h3>
+                    <p class="text-sm text-warmgray font-light leading-relaxed mb-6">
+                        Outdoor campus portraits celebrating your thesis defense or graduation day at NDHU or university campuses.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-warmgray border-t border-slateborder pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> 1.5 – 2 Hours Campus Session</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> 25+ High-Res Color-Graded Photos</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> Private Cloud Gallery Delivery</li>
+                    </ul>
+                </div>
+                <button onclick="selectPackage('Graduation & Academic Portrait')" class="mt-8 w-full py-3 border border-slateborder text-xs uppercase tracking-widest text-white hover:bg-goldaccent hover:text-obsidian hover:border-goldaccent transition">
+                    Select Package
+                </button>
+            </div>
+
+            <!-- Package 2 -->
+            <div class="bg-charcoal border border-goldaccent/50 p-8 flex flex-col justify-between relative">
+                <div class="absolute top-0 right-0 bg-goldaccent text-obsidian text-[10px] font-semibold uppercase tracking-widest px-3 py-1">
+                    Popular
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-goldaccent">02 / Editorial</span>
+                    <h3 class="font-serif text-2xl text-white mt-2 mb-4">Personal & Outdoor Portrait</h3>
+                    <p class="text-sm text-warmgray font-light leading-relaxed mb-6">
+                        Natural-light storytelling portraits for individuals, couples, or academic/professional branding profiles.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-warmgray border-t border-slateborder pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> 2 Hours Scenic Location Shoot</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> 30+ Edited High-Resolution Files</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> Creative Direction & Posing Guide</li>
+                    </ul>
+                </div>
+                <button onclick="selectPackage('Personal & Outdoor Portrait')" class="mt-8 w-full py-3 bg-goldaccent text-obsidian font-semibold text-xs uppercase tracking-widest hover:bg-white transition">
+                    Select Package
+                </button>
+            </div>
+
+            <!-- Package 3 -->
+            <div class="bg-charcoal border border-slateborder p-8 flex flex-col justify-between hover:border-goldaccent/60 transition">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-goldaccent">03 / Coverage</span>
+                    <h3 class="font-serif text-2xl text-white mt-2 mb-4">Events & Documentation</h3>
+                    <p class="text-sm text-warmgray font-light leading-relaxed mb-6">
+                        Candid and formal documentation for seminars, cultural gatherings, workshops, or intimate celebrations.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-warmgray border-t border-slateborder pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> Half-Day or Full-Day Coverage</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> Fast Turnaround for Press/Socials</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-goldaccent"></i> Full Digital Archive Access</li>
+                    </ul>
+                </div>
+                <button onclick="selectPackage('Events & Documentation')" class="mt-8 w-full py-3 border border-slateborder text-xs uppercase tracking-widest text-white hover:bg-goldaccent hover:text-obsidian hover:border-goldaccent transition">
+                    Select Package
+                </button>
+            </div>
+        </div>
+
+        <!-- DIRECT WHATSAPP BOOKING FORM -->
+        <div id="booking" class="bg-charcoal border border-slateborder p-8 md:p-12 max-w-3xl mx-auto">
+            <div class="mb-8">
+                <h3 class="font-serif text-3xl text-white mb-2">Direct Session Inquiry</h3>
+                <p class="text-sm text-warmgray">Fill in your preferred session details below to send an instant booking inquiry via WhatsApp.</p>
+            </div>
+
+            <form id="wa-booking-form" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-warmgray mb-2">Your Name *</label>
+                        <input type="text" id="clientName" required placeholder="e.g., Sarah Lin / Ahmad" 
+                               class="w-full bg-obsidian border border-slateborder px-4 py-3 text-sm text-white focus:outline-none focus:border-goldaccent">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-warmgray mb-2">Session Type *</label>
+                        <select id="sessionType" class="w-full bg-obsidian border border-slateborder px-4 py-3 text-sm text-white focus:outline-none focus:border-goldaccent">
+                            <option value="Graduation & Academic Portrait">Graduation & Academic Portrait</option>
+                            <option value="Personal & Outdoor Portrait">Personal & Outdoor Portrait</option>
+                            <option value="Events & Documentation">Events & Documentation</option>
+                            <option value="Custom / Print Inquiry">Custom Collaboration / Print Inquiry</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-warmgray mb-2">Preferred Date</label>
+                        <input type="date" id="sessionDate" 
+                               class="w-full bg-obsidian border border-slateborder px-4 py-3 text-sm text-white focus:outline-none focus:border-goldaccent">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-warmgray mb-2">Location / City *</label>
+                        <input type="text" id="sessionLocation" required placeholder="e.g., NDHU Hualien / Palopo" 
+                               class="w-full bg-obsidian border border-slateborder px-4 py-3 text-sm text-white focus:outline-none focus:border-goldaccent">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-warmgray mb-2">Notes or Concept Idea</label>
+                    <textarea id="sessionNotes" rows="3" placeholder="Tell me briefly about the mood, outfit, or event schedule..." 
+                              class="w-full bg-obsidian border border-slateborder px-4 py-3 text-sm text-white focus:outline-none focus:border-goldaccent"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-goldaccent text-obsidian font-semibold text-xs uppercase tracking-[0.2em] hover:bg-white transition flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Send Inquiry via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slateborder py-12 px-6 bg-obsidian">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <span class="font-serif text-xl text-white font-semibold">DEDI<span class="text-goldaccent">.</span> Photography</span>
+                <p class="text-xs text-warmgray mt-1">&copy; 2026 Dedi. All photographs are copyright protected.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 text-xs uppercase tracking-widest text-warmgray">
+                <a href="https://dedibae.my.id" target="_blank" class="hover:text-white transition">Main Website</a>
+                <a href="mailto:dedibae85@gmail.com" class="hover:text-white transition">Email</a>
+                <a href="https://wa.me/6285255889883" target="_blank" class="hover:text-goldaccent transition">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL (FULLSCREEN IMAGE + EXIF) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-lg flex items-center justify-center p-4 md:p-10">
+        <button id="close-lightbox" class="absolute top-6 right-6 text-warmgray hover:text-white p-2 z-50">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 flex items-center justify-center">
+                <img id="lb-image" src="" alt="" class="max-h-[80vh] w-auto object-contain border border-slateborder shadow-2xl">
+            </div>
+            <div class="lg:col-span-4 space-y-5 bg-charcoal p-6 md:p-8 border border-slateborder">
+                <span id="lb-category" class="text-[11px] uppercase tracking-[0.25em] text-goldaccent"></span>
+                <h3 id="lb-title" class="font-serif text-3xl text-white"></h3>
+                <p id="lb-story" class="text-sm text-warmgray font-light leading-relaxed"></p>
+                
+                <div class="pt-4 border-t border-slateborder space-y-2 text-xs text-warmgray">
+                    <p class="flex justify-between"><span>Location:</span> <span id="lb-location" class="text-white"></span></p>
+                    <p class="flex justify-between"><span>Camera:</span> <span id="lb-camera" class="text-white"></span></p>
+                    <p class="flex justify-between"><span>Settings:</span> <span id="lb-exif" class="text-white"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & PHOTO DATABASE -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // =========================================================================
+        // 1. DATABASE FOTO ANDA (EDIT BAGIAN INI UNTUK MENAMBAH / MENGGANTI FOTO)
+        // =========================================================================
+        // Simpan foto Anda di folder GitHub: assets/photos/nama-foto.jpg
+        // Lalu ganti 'src' di bawah ini menjadi 'assets/photos/nama-foto.jpg'
+        const photoPortfolio = [
+            {
+                id: 1,
+                title: "Morning Mist Over East Rift Valley",
+                category: "Landscape",
+                location: "Shoufeng, Hualien, Taiwan",
+                camera: "Fujifilm X-Series",
+                exif: "35mm • f/5.6 • 1/500s • ISO 200",
+                story: "Early morning light breaking through mountain fog right behind the campus in Hualien.",
+                src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 2,
+                title: "Neon Rain & Night Commute",
+                category: "Street & Urban",
+                location: "Taipei City, Taiwan",
+                camera: "Fujifilm X-Series",
+                exif: "23mm • f/2.0 • 1/125s • ISO 1600",
+                story: "Reflections of evening traffic after a sudden drizzle in downtown Taipei.",
+                src: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 3,
+                title: "Quiet Contemplation",
+                category: "Portrait",
+                location: "NDHU Campus, Hualien",
+                camera: "Fujifilm X-Series",
+                exif: "56mm • f/1.4 • 1/800s • ISO 160",
+                story: "Natural golden hour portrait utilizing Fujifilm Classic Chrome simulation.",
+                src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 4,
+                title: "Pacific Coastline Solitude",
+                category: "Taiwan Diaries",
+                location: "Qixingtan Beach, Hualien",
+                camera: "Fujifilm X-Series",
+                exif: "18mm • f/8.0 • 1/250s • ISO 160",
+                story: "The deep blue Pacific waves meeting the pebble shores of Hualien on a quiet afternoon.",
+                src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 5,
+                title: "Lanterns at Dusk",
+                category: "Taiwan Diaries",
+                location: "Jiufen Old Street, Taiwan",
+                camera: "Fujifilm X-Series",
+                exif: "35mm • f/2.0 • 1/160s • ISO 800",
+                story: "Warm red lanterns illuminating the narrow stone stairways as twilight settles over the mountains.",
+                src: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 6,
+                title: "Afternoon Shadows",
+                category: "Street & Urban",
+                location: "Palopo, South Sulawesi",
+                camera: "Fujifilm X-Series",
+                exif: "35mm • f/4.0 • 1/1000s • ISO 200",
+                story: "Harsh tropical sunlight creating geometric contrast along the coastal road in Palopo.",
+                src: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1000&q=80"
+            }
+        ];
+
+        // =========================================================================
+        // 2. RENDER GALLERY & CATEGORY FILTERING
+        // =========================================================================
+        const galleryGrid = document.getElementById('gallery-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderGallery(filter = 'All') {
+            galleryGrid.innerHTML = '';
+            const filtered = filter === 'All' 
+                ? photoPortfolio 
+                : photoPortfolio.filter(item => item.category === filter);
+
+            filtered.forEach(photo => {
+                const card = document.createElement('div');
+                card.className = 'masonry-item group relative overflow-hidden bg-charcoal border border-slateborder cursor-pointer';
+                card.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.title}" loading="lazy" 
+                         class="w-full h-auto object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-goldaccent mb-1">${photo.category}</span>
+                        <h3 class="font-serif text-xl text-white">${photo.title}</h3>
+                        <p class="text-xs text-warmgray mt-1">${photo.location}</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => openLightbox(photo));
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-obsidian', 'font-medium');
+                    b.classList.add('bg-charcoal', 'text-warmgray');
+                });
+                btn.classList.remove('bg-charcoal', 'text-warmgray');
+                btn.classList.add('bg-white', 'text-obsidian', 'font-medium');
+                renderGallery(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Initial render
+        renderGallery();
+
+        // =========================================================================
+        // 3. LIGHTBOX LOGIC
+        // =========================================================================
+        const lightbox = document.getElementById('lightbox');
+        const closeLightboxBtn = document.getElementById('close-lightbox');
+
+        function openLightbox(photo) {
+            document.getElementById('lb-image').src = photo.src;
+            document.getElementById('lb-category').textContent = photo.category;
+            document.getElementById('lb-title').textContent = photo.title;
+            document.getElementById('lb-story').textContent = photo.story;
+            document.getElementById('lb-location').textContent = photo.location;
+            document.getElementById('lb-camera').textContent = photo.camera;
+            document.getElementById('lb-exif').textContent = photo.exif;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        closeLightboxBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+        });
+
+        // =========================================================================
+        // 4. PACKAGE SELECTION & WHATSAPP DIRECT BOOKING
+        // =========================================================================
+        function selectPackage(packageName) {
+            const selectEl = document.getElementById('sessionType');
+            selectEl.value = packageName;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('wa-booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('clientName').value.trim();
+            const type = document.getElementById('sessionType').value;
+            const date = document.getElementById('sessionDate').value || 'Flexible / To be discussed';
+            const location = document.getElementById('sessionLocation').value.trim();
+            const notes = document.getElementById('sessionNotes').value.trim() || '-';
+
+            const message = `Hello Dedi, I visited *photography.dedibae.my.id* and would like to inquire about a photography session:%0A%0A` +
+                            `• *Name:* ${encodeURIComponent(name)}%0A` +
+                            `• *Session Type:* ${encodeURIComponent(type)}%0A` +
+                            `• *Preferred Date:* ${encodeURIComponent(date)}%0A` +
+                            `• *Location:* ${encodeURIComponent(location)}%0A` +
+                            `• *Notes:* ${encodeURIComponent(notes)}%0A%0A` +
+                            `Looking forward to discussing the details!`;
+
+            const waNumber = '6285255889883';
+            window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+        });
+
+        // Disable right-click on images to protect original photography
+        document.addEventListener('contextmenu', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
