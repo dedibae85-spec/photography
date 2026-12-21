@@ -1,9 +1,9 @@
-name: Build HTML to APK
+name: Convert HTML to APK and upload to GitHub Artifacts
 
 on:
   push:
-    branches: [ "main" ] # Otomatis jalan setiap ada push ke branch main
-  workflow_dispatch:     # Memungkinkan kamu menjalankan build secara manual
+    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -14,17 +14,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Convert HTML to APK
-        uses: kimhuilim/html-to-apk-action@main # Cek versi tag terbaru di halaman Marketplace
+        uses: darkshredder/web-to-app-action@main
         with:
-          html-path: './'                  # Lokasi folder berisi index.html (misal: './' atau './www')
-          app-name: 'Aplikasi Saya'        # Nama aplikasi yang muncul di HP
-          package-name: 'id.my.dedibae.app' # ID unik aplikasi (format domain terbalik)
-          # version-name: '1.0.0'          # Opsional
-          # version-code: '1'              # Opsional
-          # icon-path: './icon.png'        # Opsional: path ke ikon PNG (512x512 disarankan)
+          build-folder-path: "."       # Folder utama tempat index.html berada
+          app-name: "photography"    # Ganti dengan nama aplikasimu
+          output-folder-path: "my-apks"
 
-      - name: Upload APK Artifact
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: app-release-apk
-          path: '**/*.apk'                 # Mengambil file .apk hasil build
+          name: Final-apks
+          path: my-apks/
