@@ -1,0 +1,30 @@
+name: Build HTML to APK
+
+on:
+  push:
+    branches: [ "main" ] # Otomatis jalan setiap ada push ke branch main
+  workflow_dispatch:     # Memungkinkan kamu menjalankan build secara manual
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Convert HTML to APK
+        uses: kimhuilim/html-to-apk-action@main # Cek versi tag terbaru di halaman Marketplace
+        with:
+          html-path: './'                  # Lokasi folder berisi index.html (misal: './' atau './www')
+          app-name: 'Aplikasi Saya'        # Nama aplikasi yang muncul di HP
+          package-name: 'id.my.dedibae.app' # ID unik aplikasi (format domain terbalik)
+          # version-name: '1.0.0'          # Opsional
+          # version-code: '1'              # Opsional
+          # icon-path: './icon.png'        # Opsional: path ke ikon PNG (512x512 disarankan)
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: '**/*.apk'                 # Mengambil file .apk hasil build
