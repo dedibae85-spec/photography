@@ -98,6 +98,24 @@
         .collage-item:nth-child(11n+5) { grid-row: span 2; }
         .collage-item:nth-child(13n+8) { grid-column: span 2; }
 
+
+        /* Hero Slideshow */
+        .hero-slide { position:absolute; inset:0; opacity:0; animation: heroFade 24s infinite; }
+        .hero-slide img { width:100%; height:100%; object-fit:cover; animation: heroZoom 24s infinite; }
+        .hero-slide:nth-child(2){animation-delay:6s}.hero-slide:nth-child(2) img{animation-delay:6s}
+        .hero-slide:nth-child(3){animation-delay:12s}.hero-slide:nth-child(3) img{animation-delay:12s}
+        .hero-slide:nth-child(4){animation-delay:18s}.hero-slide:nth-child(4) img{animation-delay:18s}
+        @keyframes heroFade { 0%{opacity:0} 4%{opacity:1} 25%{opacity:1} 29%{opacity:0} 100%{opacity:0} }
+        @keyframes heroZoom { 0%{transform:scale(1)} 29%{transform:scale(1.08)} 100%{transform:scale(1.08)} }
+        @media (prefers-reduced-motion: reduce){ .hero-slide,.hero-slide img{animation:none} .hero-slide:first-child{opacity:1} }
+        /* Scroll Reveal */
+        .reveal { opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
+        .reveal.visible { opacity:1; transform:none; }
+        @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} }
+        /* Category Cards */
+        .cat-card img { transition:transform .8s ease; }
+        .cat-card:hover img { transform:scale(1.07); }
+
         /* Image Protection */
         img {
             -webkit-user-drag: none;
@@ -153,34 +171,103 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION (Titik 2: CTA langsung ke Instagram Journal) -->
-    <header class="relative pt-32 pb-20 md:pt-44 md:pb-28 px-6 max-w-7xl mx-auto">
-        <div class="max-w-3xl">
+    <!-- HERO: full-screen slideshow of strongest frames -->
+    <header class="relative min-h-[100svh] flex items-end overflow-hidden">
+        <div class="absolute inset-0" aria-hidden="true">
+            <div class="hero-slide"><img src="./foto-ndhu-2.webp" alt="" fetchpriority="high"></div>
+            <div class="hero-slide"><img src="./graduation-01.webp" alt="" loading="lazy"></div>
+            <div class="hero-slide"><img src="./events-01.webp" alt="" loading="lazy"></div>
+            <div class="hero-slide"><img src="./street-07.webp" alt="" loading="lazy"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/25"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/70 via-transparent to-transparent"></div>
+        </div>
+        <div class="relative z-10 px-6 pb-20 pt-40 max-w-7xl mx-auto w-full">
             <p class="text-goldaccent text-xs uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
                 <span class="w-8 h-[1px] bg-goldaccent inline-block"></span>
                 Hualien, Taiwan &bull; Palopo, Indonesia
             </p>
-            <h1 class="font-serif text-5xl md:text-7xl font-normal leading-[1.1] text-white mb-6">
+            <h1 class="font-serif text-5xl md:text-7xl font-normal leading-[1.08] text-white mb-6 max-w-3xl">
                 Framing quiet moments, light, and human stories.
             </h1>
             <p class="text-warmgray text-base md:text-lg font-light leading-relaxed max-w-2xl mb-10">
-                Personal visual journal and commissioned photography by Dedi. Capturing natural landscapes, candid street life, portraits, and academic milestones through Fujifilm optics.
+                Personal visual journal and commissioned photography by Dedi. Graduation milestones, couples, cultural events, and candid street life through Fujifilm optics.
             </p>
             <div class="flex flex-wrap items-center gap-4">
-                <a href="#gallery" class="px-7 py-3.5 bg-goldaccent text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-white transition">
-                    Explore Gallery
-                </a>
-                <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
-                   class="px-7 py-3.5 border border-slateborder text-white text-xs uppercase tracking-widest hover:border-goldaccent hover:text-goldaccent transition flex items-center gap-2">
+                <a href="#gallery" class="px-7 py-3.5 bg-goldaccent text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-white transition">Explore Gallery</a>
+                <a href="#booking" class="px-7 py-3.5 bg-white/10 backdrop-blur border border-white/40 text-white text-xs uppercase tracking-widest hover:border-goldaccent hover:text-goldaccent transition">Book a Session</a>
+                <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 border border-slateborder text-white text-xs uppercase tracking-widest hover:border-goldaccent hover:text-goldaccent transition flex items-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> @dbae_photostory
                 </a>
             </div>
+            <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/15 pt-7 max-w-3xl">
+                <div><p class="font-serif text-3xl text-white">108</p><p class="text-[10px] uppercase tracking-[0.25em] text-warmgray mt-1">Photographs</p></div>
+                <div><p class="font-serif text-3xl text-white">5</p><p class="text-[10px] uppercase tracking-[0.25em] text-warmgray mt-1">Categories</p></div>
+                <div><p class="font-serif text-3xl text-white">2</p><p class="text-[10px] uppercase tracking-[0.25em] text-warmgray mt-1">Homes · Taiwan &amp; Indonesia</p></div>
+                <div><p class="font-serif text-3xl text-white">Fujifilm</p><p class="text-[10px] uppercase tracking-[0.25em] text-warmgray mt-1">X-Series Optics</p></div>
+            </div>
         </div>
+        <a href="#categories" aria-label="Scroll to categories" class="absolute bottom-6 right-6 z-10 hidden md:flex flex-col items-center gap-2 text-warmgray hover:text-goldaccent transition">
+            <span class="text-[10px] uppercase tracking-[0.3em]" style="writing-mode:vertical-rl">Scroll</span>
+            <span class="w-[1px] h-12 bg-goldaccent/70"></span>
+        </a>
     </header>
+
+    <!-- CATEGORY COVER CARDS -->
+    <section id="categories" class="py-16 px-6 max-w-7xl mx-auto">
+        <div class="flex items-end justify-between mb-8 reveal">
+            <div>
+                <p class="text-goldaccent text-[11px] uppercase tracking-[0.25em] mb-2">Browse by Story</p>
+                <h2 class="font-serif text-3xl md:text-4xl text-white">Five Ways of Seeing</h2>
+            </div>
+            <p class="hidden md:block text-warmgray text-sm max-w-xs text-right">Tap a cover to filter the gallery and collage below.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <button data-cat="Graduation & Academic" class="cat-card group relative overflow-hidden border border-slateborder text-left aspect-[3/4] reveal">
+                <img src="./graduation-01.webp" alt="Graduation & Academic" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <span class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></span>
+                <span class="absolute bottom-0 left-0 right-0 p-4">
+                    <span class="block font-serif text-lg text-white leading-tight">Graduation & Academic</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-goldaccent mt-1">22 photographs</span>
+                </span>
+            </button>
+            <button data-cat="Portrait & Couple" class="cat-card group relative overflow-hidden border border-slateborder text-left aspect-[3/4] reveal">
+                <img src="./portrait-03.webp" alt="Portrait & Couple" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <span class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></span>
+                <span class="absolute bottom-0 left-0 right-0 p-4">
+                    <span class="block font-serif text-lg text-white leading-tight">Portrait & Couple</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-goldaccent mt-1">30 photographs</span>
+                </span>
+            </button>
+            <button data-cat="Events & Culture" class="cat-card group relative overflow-hidden border border-slateborder text-left aspect-[3/4] reveal">
+                <img src="./events-02.webp" alt="Events & Culture" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <span class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></span>
+                <span class="absolute bottom-0 left-0 right-0 p-4">
+                    <span class="block font-serif text-lg text-white leading-tight">Events & Culture</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-goldaccent mt-1">23 photographs</span>
+                </span>
+            </button>
+            <button data-cat="Street & Urban" class="cat-card group relative overflow-hidden border border-slateborder text-left aspect-[3/4] reveal">
+                <img src="./street-07.webp" alt="Street & Urban" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <span class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></span>
+                <span class="absolute bottom-0 left-0 right-0 p-4">
+                    <span class="block font-serif text-lg text-white leading-tight">Street & Urban</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-goldaccent mt-1">17 photographs</span>
+                </span>
+            </button>
+            <button data-cat="Taiwan Diaries" class="cat-card group relative overflow-hidden border border-slateborder text-left aspect-[3/4] reveal">
+                <img src="./taiwan-01.webp" alt="Taiwan Diaries" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                <span class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></span>
+                <span class="absolute bottom-0 left-0 right-0 p-4">
+                    <span class="block font-serif text-lg text-white leading-tight">Taiwan Diaries</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-goldaccent mt-1">16 photographs</span>
+                </span>
+            </button>
+        </div>
+    </section>
 
     <!-- PORTFOLIO GALLERY SECTION -->
     <section id="gallery" class="py-16 px-6 max-w-7xl mx-auto border-t border-slateborder/60">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
             <div>
                 <h2 class="font-serif text-3xl md:text-4xl text-white mb-2">Selected Works</h2>
                 <p class="text-warmgray text-sm">36 selected works up front, and the full 108-photograph archive in the collage below. Click any photograph to view it larger with its story and location.</p>
@@ -228,6 +315,14 @@
                class="shrink-0 px-6 py-3.5 border border-goldaccent text-goldaccent text-xs font-semibold uppercase tracking-widest hover:bg-goldaccent hover:text-obsidian transition flex items-center gap-2">
                 Follow @dbae_photostory <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
+        </div>
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-3 mt-8">
+            <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden border border-slateborder aspect-square group"><img src="./portrait-04.webp" alt="Photograph by Dedi on Instagram" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></a>
+            <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden border border-slateborder aspect-square group"><img src="./street-05.webp" alt="Photograph by Dedi on Instagram" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></a>
+            <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden border border-slateborder aspect-square group"><img src="./graduation-03.webp" alt="Photograph by Dedi on Instagram" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></a>
+            <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden border border-slateborder aspect-square group"><img src="./events-07.webp" alt="Photograph by Dedi on Instagram" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></a>
+            <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden border border-slateborder aspect-square group"><img src="./taiwan-06.webp" alt="Photograph by Dedi on Instagram" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></a>
+            <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden border border-slateborder aspect-square group"><img src="./portrait-08.webp" alt="Photograph by Dedi on Instagram" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></a>
         </div>
     </section>
 
@@ -285,7 +380,7 @@
 
     <!-- COMMISSIONED SERVICES & WHATSAPP BOOKING -->
     <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
             <p class="text-goldaccent text-xs uppercase tracking-[0.25em] mb-3">Commissions & Collaborations</p>
             <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Photography Services</h2>
             <p class="text-warmgray text-sm leading-relaxed">
@@ -298,6 +393,7 @@
             <!-- Package 1 -->
             <div class="bg-charcoal border border-slateborder p-8 flex flex-col justify-between hover:border-goldaccent/60 transition">
                 <div>
+                    <img src="./graduation-06.webp" alt="Graduation session at NDHU" loading="lazy" class="w-full h-44 object-cover mb-6 border border-slateborder">
                     <span class="text-xs uppercase tracking-widest text-goldaccent">01 / Milestone</span>
                     <h3 class="font-serif text-2xl text-white mt-2 mb-4">Graduation & Academic</h3>
                     <p class="text-sm text-warmgray font-light leading-relaxed mb-6">
@@ -320,6 +416,7 @@
                     Popular
                 </div>
                 <div>
+                    <img src="./portrait-02.webp" alt="Couple portrait under the vine tunnel" loading="lazy" class="w-full h-44 object-cover mb-6 border border-slateborder">
                     <span class="text-xs uppercase tracking-widest text-goldaccent">02 / Editorial</span>
                     <h3 class="font-serif text-2xl text-white mt-2 mb-4">Personal & Outdoor Portrait</h3>
                     <p class="text-sm text-warmgray font-light leading-relaxed mb-6">
@@ -339,6 +436,7 @@
             <!-- Package 3 -->
             <div class="bg-charcoal border border-slateborder p-8 flex flex-col justify-between hover:border-goldaccent/60 transition">
                 <div>
+                    <img src="./events-04.webp" alt="Cultural event documentation" loading="lazy" class="w-full h-44 object-cover mb-6 border border-slateborder">
                     <span class="text-xs uppercase tracking-widest text-goldaccent">03 / Coverage</span>
                     <h3 class="font-serif text-2xl text-white mt-2 mb-4">Events & Documentation</h3>
                     <p class="text-sm text-warmgray font-light leading-relaxed mb-6">
@@ -425,6 +523,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- Floating WhatsApp (mobile) -->
+    <a href="https://wa.me/6285255889883?text=Hello%20Dedi%2C%20I%20would%20like%20to%20ask%20about%20a%20photography%20session." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+       class="fixed bottom-5 right-5 z-40 md:hidden flex items-center gap-2 bg-goldaccent text-obsidian text-xs font-semibold uppercase tracking-widest px-5 py-3.5 shadow-lg shadow-black/50">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Book Session
+    </a>
 
     <!-- LIGHTBOX MODAL (FULLSCREEN IMAGE + EXIF) -->
     <div id="lightbox" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-lg flex items-center justify-center p-4 md:p-10">
@@ -1686,6 +1790,21 @@
                 e.preventDefault();
             }
         });
+
+        // Category cover cards -> apply filter and scroll to gallery
+        document.querySelectorAll('[data-cat]').forEach(card => {
+            card.addEventListener('click', () => {
+                const target = document.querySelector(`.filter-btn[data-filter="${card.getAttribute('data-cat')}"]`);
+                if (target) target.click();
+                document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     </script>
 </body>
 </html>
