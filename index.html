@@ -79,6 +79,25 @@
             margin-bottom: 1.5rem;
         }
 
+
+        /* Archive Collage Grid */
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            grid-auto-rows: 120px;
+            grid-auto-flow: dense;
+            gap: 0.6rem;
+        }
+        @media (min-width: 1024px) {
+            .collage-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); grid-auto-rows: 140px; }
+        }
+        .collage-item { overflow: hidden; position: relative; cursor: pointer; border: 1px solid #262626; background: #141414; }
+        .collage-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+        .collage-item:hover img { transform: scale(1.06); }
+        .collage-item:nth-child(7n+1) { grid-column: span 2; grid-row: span 2; }
+        .collage-item:nth-child(11n+5) { grid-row: span 2; }
+        .collage-item:nth-child(13n+8) { grid-column: span 2; }
+
         /* Image Protection */
         img {
             -webkit-user-drag: none;
@@ -164,7 +183,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
                 <h2 class="font-serif text-3xl md:text-4xl text-white mb-2">Selected Works</h2>
-                <p class="text-warmgray text-sm">Click any photograph to view it larger with its story and location.</p>
+                <p class="text-warmgray text-sm">36 selected works up front, and the full 108-photograph archive in the collage below. Click any photograph to view it larger with its story and location.</p>
             </div>
 
             <!-- Category Filter Tabs -->
@@ -182,6 +201,17 @@
         <div id="gallery-grid" class="masonry-grid">
             <!-- Photos injected dynamically via JavaScript -->
         </div>
+
+
+        <!-- Full Archive Collage: remaining photographs -->
+        <div class="mt-20 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <p class="text-goldaccent text-[11px] uppercase tracking-[0.25em] mb-2">The Full Archive</p>
+                <h3 class="font-serif text-2xl md:text-3xl text-white">More Frames</h3>
+                <p class="text-warmgray text-sm mt-2 max-w-xl">Every remaining frame from the same sessions and journeys, gathered as a collage. <span id="archive-count"></span> Click any tile to view it larger; the category filters above apply here too.</p>
+            </div>
+        </div>
+        <div id="archive-grid" class="collage-grid"></div>
 
         <!-- Titik 3: Editorial Instagram Strip di bawah galeri -->
         <div class="mt-16 bg-charcoal border border-slateborder p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -797,6 +827,730 @@
             }
 ];
 
+
+        const archivePortfolio = [
+            {
+                        "id": 101,
+                        "title": "Graduate by the Railing",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-08.webp"
+            },
+            {
+                        "id": 102,
+                        "title": "On the Stone Wall",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-10.webp"
+            },
+            {
+                        "id": 103,
+                        "title": "Hanbok and Paper Umbrella",
+                        "category": "Events & Culture",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-08.webp"
+            },
+            {
+                        "id": 104,
+                        "title": "Tower Over the Avenue",
+                        "category": "Street & Urban",
+                        "location": "Kaohsiung, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-08.webp"
+            },
+            {
+                        "id": 105,
+                        "title": "Brick Geometry",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-07.webp"
+            },
+            {
+                        "id": 106,
+                        "title": "Leaning on Campus Stone",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-09.webp"
+            },
+            {
+                        "id": 107,
+                        "title": "Umbrella and Open Sky",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-11.webp"
+            },
+            {
+                        "id": 108,
+                        "title": "Under the Pink Umbrella",
+                        "category": "Events & Culture",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-09.webp"
+            },
+            {
+                        "id": 109,
+                        "title": "Night Market Crowd",
+                        "category": "Street & Urban",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-09.webp"
+            },
+            {
+                        "id": 110,
+                        "title": "Tower in Golden Light",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-08.webp"
+            },
+            {
+                        "id": 111,
+                        "title": "Family on the Bridge",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-10.webp"
+            },
+            {
+                        "id": 112,
+                        "title": "Reaching Around the Pillar",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-12.webp"
+            },
+            {
+                        "id": 113,
+                        "title": "Family on the Stone Bridge",
+                        "category": "Events & Culture",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-10.webp"
+            },
+            {
+                        "id": 114,
+                        "title": "Quiet Town Street",
+                        "category": "Street & Urban",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-10.webp"
+            },
+            {
+                        "id": 115,
+                        "title": "Library Tower, Front View",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-09.webp"
+            },
+            {
+                        "id": 116,
+                        "title": "Pointing to What's Next",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-11.webp"
+            },
+            {
+                        "id": 117,
+                        "title": "Seen From Above",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-13.webp"
+            },
+            {
+                        "id": 118,
+                        "title": "Walking the Bamboo Path",
+                        "category": "Events & Culture",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-11.webp"
+            },
+            {
+                        "id": 119,
+                        "title": "Old Gate, New Tower",
+                        "category": "Street & Urban",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-11.webp"
+            },
+            {
+                        "id": 120,
+                        "title": "Building and Palms",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-10.webp"
+            },
+            {
+                        "id": 121,
+                        "title": "The Graduate on the Path",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-12.webp"
+            },
+            {
+                        "id": 122,
+                        "title": "Bouquet on the Stairs",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-14.webp"
+            },
+            {
+                        "id": 123,
+                        "title": "Hanbok Family, Second Frame",
+                        "category": "Events & Culture",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-12.webp"
+            },
+            {
+                        "id": 124,
+                        "title": "City Plaza",
+                        "category": "Street & Urban",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-12.webp"
+            },
+            {
+                        "id": 125,
+                        "title": "Lawn and Twin Towers",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-11.webp"
+            },
+            {
+                        "id": 126,
+                        "title": "Sash in the Colonnade",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-13.webp"
+            },
+            {
+                        "id": 127,
+                        "title": "Bicycle Lean",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-15.webp"
+            },
+            {
+                        "id": 128,
+                        "title": "Flags of Many Nations",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-13.webp"
+            },
+            {
+                        "id": 129,
+                        "title": "Food Cart at Night",
+                        "category": "Street & Urban",
+                        "location": "Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-13.webp"
+            },
+            {
+                        "id": 130,
+                        "title": "Morning on the Lawn",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-12.webp"
+            },
+            {
+                        "id": 131,
+                        "title": "Sash on the Tree Path",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-14.webp"
+            },
+            {
+                        "id": 132,
+                        "title": "Playful Balance",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-16.webp"
+            },
+            {
+                        "id": 133,
+                        "title": "Celebration in Batik",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-14.webp"
+            },
+            {
+                        "id": 134,
+                        "title": "Campus Gate at Dusk",
+                        "category": "Street & Urban",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-14.webp"
+            },
+            {
+                        "id": 135,
+                        "title": "Palms at Dusk",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-13.webp"
+            },
+            {
+                        "id": 136,
+                        "title": "Two Graduates, Long Path",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-15.webp"
+            },
+            {
+                        "id": 137,
+                        "title": "Under the Wooden Arch",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-17.webp"
+            },
+            {
+                        "id": 138,
+                        "title": "Hands Raised Together",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-15.webp"
+            },
+            {
+                        "id": 139,
+                        "title": "Stalls Under String Lights",
+                        "category": "Street & Urban",
+                        "location": "Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-15.webp"
+            },
+            {
+                        "id": 140,
+                        "title": "Dormitory and Mountains",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-14.webp"
+            },
+            {
+                        "id": 141,
+                        "title": "Walking After Graduation",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-16.webp"
+            },
+            {
+                        "id": 142,
+                        "title": "Pushing the Red Bicycle",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-18.webp"
+            },
+            {
+                        "id": 143,
+                        "title": "Dance in Motion",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-16.webp"
+            },
+            {
+                        "id": 144,
+                        "title": "Evening Food Stalls",
+                        "category": "Street & Urban",
+                        "location": "Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-16.webp"
+            },
+            {
+                        "id": 145,
+                        "title": "At the National Palace Museum",
+                        "category": "Taiwan Diaries",
+                        "location": "Taipei, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-15.webp"
+            },
+            {
+                        "id": 146,
+                        "title": "Cap and Diploma",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-17.webp"
+            },
+            {
+                        "id": 147,
+                        "title": "Red Bicycle Pose",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-19.webp"
+            },
+            {
+                        "id": 148,
+                        "title": "The Embrace Scene",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-17.webp"
+            },
+            {
+                        "id": 149,
+                        "title": "City Intersection",
+                        "category": "Street & Urban",
+                        "location": "Taipei, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the street archive — everyday Taiwan, its scooters, stalls, signs, and evening light.",
+                        "src": "./street-17.webp"
+            },
+            {
+                        "id": 150,
+                        "title": "Museum Facade",
+                        "category": "Taiwan Diaries",
+                        "location": "Taipei, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the Taiwan diaries — campus corners and places that mark life in Taiwan.",
+                        "src": "./taiwan-16.webp"
+            },
+            {
+                        "id": 151,
+                        "title": "Side by Side",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-18.webp"
+            },
+            {
+                        "id": 152,
+                        "title": "Ready to Travel Together",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-20.webp"
+            },
+            {
+                        "id": 153,
+                        "title": "Dancers in a Line",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-18.webp"
+            },
+            {
+                        "id": 154,
+                        "title": "Arms Crossed, Cap On",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-19.webp"
+            },
+            {
+                        "id": 155,
+                        "title": "Suit Under the Vines",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-21.webp"
+            },
+            {
+                        "id": 156,
+                        "title": "Two Singers, One Light",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-19.webp"
+            },
+            {
+                        "id": 157,
+                        "title": "Holding the Diploma",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-20.webp"
+            },
+            {
+                        "id": 158,
+                        "title": "Turning in the Tunnel",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-22.webp"
+            },
+            {
+                        "id": 159,
+                        "title": "Traditional Dance Duet",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-20.webp"
+            },
+            {
+                        "id": 160,
+                        "title": "Smile on the Bench",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-21.webp"
+            },
+            {
+                        "id": 161,
+                        "title": "Seated Portrait",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-23.webp"
+            },
+            {
+                        "id": 162,
+                        "title": "Dancer in Red",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-21.webp"
+            },
+            {
+                        "id": 163,
+                        "title": "Parents and the Cap",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the graduation archive at NDHU — family, friends, and the campus that witnessed it all.",
+                        "src": "./graduation-22.webp"
+            },
+            {
+                        "id": 164,
+                        "title": "Sunlight Through Leaves",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-24.webp"
+            },
+            {
+                        "id": 165,
+                        "title": "Green Light, Raised Arm",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-22.webp"
+            },
+            {
+                        "id": 166,
+                        "title": "Batik Greeting",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-25.webp"
+            },
+            {
+                        "id": 167,
+                        "title": "Prayer Pose in Red",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the events archive — cultural nights, traditional dress, and stage performances.",
+                        "src": "./events-23.webp"
+            },
+            {
+                        "id": 168,
+                        "title": "Batik, Standing Tall",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-26.webp"
+            },
+            {
+                        "id": 169,
+                        "title": "Shared Laughter in Batik",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-27.webp"
+            },
+            {
+                        "id": 170,
+                        "title": "Walking in Batik",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-28.webp"
+            },
+            {
+                        "id": 171,
+                        "title": "Adjusting His Collar",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-29.webp"
+            },
+            {
+                        "id": 172,
+                        "title": "Navy Dress on the Steps",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From the portrait archive — couples and personal sessions around NDHU and Hualien.",
+                        "src": "./portrait-30.webp"
+            }
+];
+
         // =========================================================================
         // 2. RENDER GALLERY & CATEGORY FILTERING
         // =========================================================================
@@ -826,6 +1580,28 @@
             });
         }
 
+
+        const archiveGrid = document.getElementById('archive-grid');
+        const archiveCount = document.getElementById('archive-count');
+        function renderArchive(filter = 'All') {
+            archiveGrid.innerHTML = '';
+            const filtered = filter === 'All'
+                ? archivePortfolio
+                : archivePortfolio.filter(item => item.category === filter);
+            archiveCount.textContent = 'Showing ' + filtered.length + ' of ' + archivePortfolio.length + ' archive photographs.';
+            filtered.forEach(photo => {
+                const tile = document.createElement('div');
+                tile.className = 'collage-item group';
+                tile.innerHTML = `<img src="${photo.src}" alt="${photo.title}" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-3">
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-goldaccent">${photo.category}</span>
+                        <p class="font-serif text-sm text-white leading-tight">${photo.title}</p>
+                    </div>`;
+                tile.addEventListener('click', () => openLightbox(photo));
+                archiveGrid.appendChild(tile);
+            });
+        }
+
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => {
@@ -835,10 +1611,12 @@
                 btn.classList.remove('bg-charcoal', 'text-warmgray');
                 btn.classList.add('bg-white', 'text-obsidian', 'font-medium');
                 renderGallery(btn.getAttribute('data-filter'));
+                renderArchive(btn.getAttribute('data-filter'));
             });
         });
 
         renderGallery();
+        renderArchive();
 
         // =========================================================================
         // 3. LIGHTBOX LOGIC
