@@ -8,6 +8,21 @@
     <link rel="icon" type="image/jpeg" href="dediphoto.jpeg">
     <link rel="apple-touch-icon" href="dediphoto.jpeg">
     <meta name="description" content="Official photography portfolio of Dedi (@dbae_photostory). Capturing landscapes, street stories, portraits, and visual diaries across Taiwan & Indonesia with Fujifilm.">
+    <link rel="canonical" href="https://photography.dedibae.my.id/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0A0A0A">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://photography.dedibae.my.id/">
+    <meta property="og:title" content="Dedi (@dbae_photostory) — Visual Storytelling & Photography">
+    <meta property="og:description" content="Framing quiet moments, light, and human stories across Taiwan & Indonesia with Fujifilm.">
+    <meta property="og:image" content="https://photography.dedibae.my.id/taiwan-01.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dedi (@dbae_photostory) — Visual Storytelling & Photography">
+    <meta name="twitter:description" content="Framing quiet moments, light, and human stories across Taiwan & Indonesia with Fujifilm.">
+    <meta name="twitter:image" content="https://photography.dedibae.my.id/taiwan-01.webp">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Dedi","url":"https://photography.dedibae.my.id/","image":"https://photography.dedibae.my.id/dediphoto.jpeg","jobTitle":"Photographer","sameAs":["https://www.instagram.com/dbae_photostory/","https://dedibae.my.id/"]}
+    </script>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -72,6 +87,8 @@
             -webkit-user-select: none;
         }
 
+        section[id], div[id="booking"] { scroll-margin-top: 96px; }
+        :focus-visible { outline: 2px solid #D4AF37; outline-offset: 2px; }
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #0A0A0A; }
@@ -108,7 +125,7 @@
                 <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
                    aria-label="Instagram @dbae_photostory"
                    class="p-2.5 border border-slateborder text-warmgray hover:text-goldaccent hover:border-goldaccent transition">
-                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
                 </a>
                 <a href="#booking" class="px-5 py-2.5 bg-white text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-goldaccent hover:text-obsidian transition">
                     Book Session
@@ -136,7 +153,7 @@
                 </a>
                 <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
                    class="px-7 py-3.5 border border-slateborder text-white text-xs uppercase tracking-widest hover:border-goldaccent hover:text-goldaccent transition flex items-center gap-2">
-                    <i data-lucide="instagram" class="w-4 h-4"></i> @dbae_photostory
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> @dbae_photostory
                 </a>
             </div>
         </div>
@@ -147,15 +164,16 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
                 <h2 class="font-serif text-3xl md:text-4xl text-white mb-2">Selected Works</h2>
-                <p class="text-warmgray text-sm">Click any photograph to view full resolution, story, and camera EXIF data.</p>
+                <p class="text-warmgray text-sm">Click any photograph to view it larger with its story and location.</p>
             </div>
 
             <!-- Category Filter Tabs -->
             <div id="filter-buttons" class="flex flex-wrap gap-2">
                 <button data-filter="All" class="filter-btn active px-4 py-2 text-xs uppercase tracking-widest bg-white text-obsidian font-medium transition">All</button>
-                <button data-filter="Landscape" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Landscape</button>
+                <button data-filter="Graduation & Academic" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Graduation & Academic</button>
+                <button data-filter="Portrait & Couple" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Portrait & Couple</button>
+                <button data-filter="Events & Culture" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Events & Culture</button>
                 <button data-filter="Street & Urban" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Street & Urban</button>
-                <button data-filter="Portrait" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Portrait</button>
                 <button data-filter="Taiwan Diaries" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Taiwan Diaries</button>
             </div>
         </div>
@@ -169,7 +187,7 @@
         <div class="mt-16 bg-charcoal border border-slateborder p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="space-y-2 max-w-xl">
                 <p class="text-goldaccent text-[11px] uppercase tracking-[0.25em] flex items-center gap-2">
-                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Ongoing Visual Diary
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> Ongoing Visual Diary
                 </p>
                 <h3 class="font-serif text-2xl md:text-3xl text-white">Follow the daily frames on Instagram</h3>
                 <p class="text-sm text-warmgray font-light">
@@ -188,12 +206,11 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-5">
                 <div class="relative aspect-[4/5] overflow-hidden border border-slateborder bg-obsidian">
-                    <!-- Ganti URL gambar ini dengan foto profil Anda bersama kamera Fujifilm -->
-                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" 
-                         alt="Dedi with Fujifilm Camera" 
+                    <img src="./foto-ndhu-2.webp" width="900" height="600" loading="lazy" decoding="async"
+                         alt="Glass tower and palm trees at National Dong Hwa University, Hualien" 
                          class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-700">
                     <div class="absolute bottom-4 left-4 bg-obsidian/80 backdrop-blur-sm px-4 py-2 border border-slateborder">
-                        <p class="text-[11px] uppercase tracking-widest text-goldaccent">Fujifilm X-Series System</p>
+                        <p class="text-[11px] uppercase tracking-widest text-goldaccent">NDHU, Hualien • Fujifilm X-Series</p>
                     </div>
                 </div>
             </div>
@@ -229,7 +246,7 @@
                 <div class="pt-2">
                     <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
                        class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-goldaccent hover:text-white transition">
-                        <i data-lucide="instagram" class="w-4 h-4"></i> Connect on Instagram (@dbae_photostory)
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> Connect on Instagram (@dbae_photostory)
                     </a>
                 </div>
             </div>
@@ -370,7 +387,7 @@
 
             <div class="flex flex-wrap items-center gap-6 text-xs uppercase tracking-widest text-warmgray">
                 <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" class="hover:text-goldaccent transition flex items-center gap-1.5">
-                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> Instagram
                 </a>
                 <a href="https://dedibae.my.id" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Main Website</a>
                 <a href="mailto:dedibae85@gmail.com" class="hover:text-white transition">Email</a>
@@ -397,13 +414,13 @@
                 <div class="pt-4 border-t border-slateborder space-y-2 text-xs text-warmgray">
                     <p class="flex justify-between"><span>Location:</span> <span id="lb-location" class="text-white"></span></p>
                     <p class="flex justify-between"><span>Camera:</span> <span id="lb-camera" class="text-white"></span></p>
-                    <p class="flex justify-between"><span>Settings:</span> <span id="lb-exif" class="text-white"></span></p>
+                    <p id="lb-exif-row" class="flex justify-between"><span>Settings:</span> <span id="lb-exif" class="text-white"></span></p>
                 </div>
 
                 <div class="pt-3">
                     <a href="https://www.instagram.com/dbae_photostory/" target="_blank" rel="noopener noreferrer" 
                        class="text-[11px] uppercase tracking-widest text-goldaccent hover:text-white transition inline-flex items-center gap-1.5">
-                        <i data-lucide="instagram" class="w-3.5 h-3.5"></i> More on @dbae_photostory
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> More on @dbae_photostory
                     </a>
                 </div>
             </div>
@@ -419,66 +436,366 @@
         // =========================================================================
         const photoPortfolio = [
             {
-                id: 1,
-                title: "Morning Mist Over East Rift Valley",
-                category: "Landscape",
-                location: "Shoufeng, Hualien, Taiwan",
-                camera: "Fujifilm X-Series",
-                exif: "35mm • f/5.6 • 1/500s • ISO 200",
-                story: "Early morning light breaking through mountain fog right behind the campus in Hualien.",
-                src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"
+                        "id": 1,
+                        "title": "A Doctorate, Held Together",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A PhD graduate holds his little one while his wife stands close — the degree belongs to the whole family.",
+                        "src": "./graduation-01.webp"
             },
             {
-                id: 2,
-                title: "Neon Rain & Night Commute",
-                category: "Street & Urban",
-                location: "Taipei City, Taiwan",
-                camera: "Fujifilm X-Series",
-                exif: "23mm • f/2.0 • 1/125s • ISO 1600",
-                story: "Reflections of evening traffic after a sudden drizzle in downtown Taipei.",
-                src: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80"
+                        "id": 2,
+                        "title": "Walking the Brick Corridor",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Hand in hand through the warm brick arches of campus, mid-conversation and mid-laugh.",
+                        "src": "./portrait-01.webp"
             },
             {
-                id: 3,
-                title: "Quiet Contemplation",
-                category: "Portrait",
-                location: "NDHU Campus, Hualien",
-                camera: "Fujifilm X-Series",
-                exif: "56mm • f/1.4 • 1/800s • ISO 160",
-                story: "Natural golden hour portrait utilizing Fujifilm Classic Chrome simulation.",
-                src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80"
+                        "id": 3,
+                        "title": "Hanbok Family Portrait",
+                        "category": "Events & Culture",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Three generations in hanbok with paper umbrellas, framed by bamboo and a red gate.",
+                        "src": "./events-01.webp"
             },
             {
-                id: 4,
-                title: "Pacific Coastline Solitude",
-                category: "Taiwan Diaries",
-                location: "Qixingtan Beach, Hualien",
-                camera: "Fujifilm X-Series",
-                exif: "18mm • f/8.0 • 1/250s • ISO 160",
-                story: "The deep blue Pacific waves meeting the pebble shores of Hualien on a quiet afternoon.",
-                src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+                        "id": 4,
+                        "title": "Signs and Scooters",
+                        "category": "Street & Urban",
+                        "location": "Kaohsiung, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Layered shop signs, a red light, and a lone scooter rider beneath the city towers.",
+                        "src": "./street-01.webp"
             },
             {
-                id: 5,
-                title: "Lanterns at Dusk",
-                category: "Taiwan Diaries",
-                location: "Jiufen Old Street, Taiwan",
-                camera: "Fujifilm X-Series",
-                exif: "35mm • f/2.0 • 1/160s • ISO 800",
-                story: "Warm red lanterns illuminating the narrow stone stairways as twilight settles over the mountains.",
-                src: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1000&q=80"
+                        "id": 5,
+                        "title": "Palms and the Clock Tower",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Golden hour at NDHU: leaning palms, warm stone, and the clock tower against a blue sky.",
+                        "src": "./taiwan-01.webp"
             },
             {
-                id: 6,
-                title: "Afternoon Shadows",
-                category: "Street & Urban",
-                location: "Palopo, South Sulawesi",
-                camera: "Fujifilm X-Series",
-                exif: "35mm • f/4.0 • 1/1000s • ISO 200",
-                story: "Harsh tropical sunlight creating geometric contrast along the coastal road in Palopo.",
-                src: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1000&q=80"
+                        "id": 6,
+                        "title": "Cap, Smile, Campus Green",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A quiet moment between the ceremony and the celebration, leaning on campus stone with the green behind her.",
+                        "src": "./graduation-02.webp"
+            },
+            {
+                        "id": 7,
+                        "title": "Under the Vine Tunnel",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A couple meets in the middle of NDHU's vine-covered walkway, bouquet in hand.",
+                        "src": "./portrait-02.webp"
+            },
+            {
+                        "id": 8,
+                        "title": "Raising the Flag",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "The Indonesian flag rises over a multicultural stage night at NDHU.",
+                        "src": "./events-02.webp"
+            },
+            {
+                        "id": 9,
+                        "title": "The Blue Lane",
+                        "category": "Street & Urban",
+                        "location": "Kaohsiung, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Scooters pour across the blue-painted lane — Taiwan traffic as choreography.",
+                        "src": "./street-02.webp"
+            },
+            {
+                        "id": 10,
+                        "title": "The Wide Green Lawn",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "The great lawn stretches toward brick towers under a sky full of moving cloud.",
+                        "src": "./taiwan-02.webp"
+            },
+            {
+                        "id": 11,
+                        "title": "First Steps After the Ceremony",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Mother and toddler in matching black walk the tree-lined path while the graduate follows behind.",
+                        "src": "./graduation-03.webp"
+            },
+            {
+                        "id": 12,
+                        "title": "Balance, Together",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Playful pre-wedding energy: one bicycle, two people, and a pose that only works with trust.",
+                        "src": "./portrait-03.webp"
+            },
+            {
+                        "id": 13,
+                        "title": "Voices in Woven Cloth",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Indigenous singers in traditional woven dress under a single shaft of stage light.",
+                        "src": "./events-03.webp"
+            },
+            {
+                        "id": 14,
+                        "title": "Station Canopy",
+                        "category": "Street & Urban",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Travelers drift beneath the great curved roof of a Taiwan railway station.",
+                        "src": "./street-03.webp"
+            },
+            {
+                        "id": 15,
+                        "title": "NDHU Loves You",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "The library tower rises over the lawn where the campus sign spells out its welcome.",
+                        "src": "./taiwan-03.webp"
+            },
+            {
+                        "id": 16,
+                        "title": "The Sash on the Bridge",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Wearing her Taiwan sash across the campus bridge, mountains soft in the distance.",
+                        "src": "./graduation-04.webp"
+            },
+            {
+                        "id": 17,
+                        "title": "Umbrella Over the Bridge",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "White tees, one umbrella, and the wooden bridge framing the Hualien mountains behind them.",
+                        "src": "./portrait-04.webp"
+            },
+            {
+                        "id": 18,
+                        "title": "Dance in Formation",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Dancers in batik skirts move as one line across the dark stage.",
+                        "src": "./events-04.webp"
+            },
+            {
+                        "id": 19,
+                        "title": "Cycling Into Dusk",
+                        "category": "Street & Urban",
+                        "location": "Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A cyclist rides away into blue-hour streets, hijab catching the last light.",
+                        "src": "./street-04.webp"
+            },
+            {
+                        "id": 20,
+                        "title": "Campus Panorama",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "From lawn to mountains: the whole NDHU skyline in one clear morning frame.",
+                        "src": "./taiwan-04.webp"
+            },
+            {
+                        "id": 21,
+                        "title": "Diploma in Hand",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Stole, diploma, and the wide NDHU lawn — a portrait years in the making.",
+                        "src": "./graduation-05.webp"
+            },
+            {
+                        "id": 22,
+                        "title": "Suit in the Colonnade",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A tailored suit against repeating brick columns — formal portrait with architectural rhythm.",
+                        "src": "./portrait-05.webp"
+            },
+            {
+                        "id": 23,
+                        "title": "Colors of India",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Saris, candlelight, and the Indian flag held high during cultural night.",
+                        "src": "./events-05.webp"
+            },
+            {
+                        "id": 24,
+                        "title": "Night Market Glow",
+                        "category": "Street & Urban",
+                        "location": "Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A grass-jelly stall lit like a small stage while customers gather in the dark.",
+                        "src": "./street-05.webp"
+            },
+            {
+                        "id": 25,
+                        "title": "Palm Avenue",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Tall palms line the path across campus, shadows long in the afternoon sun.",
+                        "src": "./taiwan-05.webp"
+            },
+            {
+                        "id": 26,
+                        "title": "Parents Fix the Cap",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Two parents adjust their daughter's graduation cap, the way they have adjusted everything else along the way.",
+                        "src": "./graduation-06.webp"
+            },
+            {
+                        "id": 27,
+                        "title": "Road of Trees",
+                        "category": "Portrait & Couple",
+                        "location": "NDHU, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Long hair, dark blazer, and a tree-canopied campus road falling into shadow behind her.",
+                        "src": "./portrait-06.webp"
+            },
+            {
+                        "id": 28,
+                        "title": "Torn Between Two Worlds",
+                        "category": "Events & Culture",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A theatre scene frozen at its peak — one performer pulled in two directions.",
+                        "src": "./events-06.webp"
+            },
+            {
+                        "id": 29,
+                        "title": "Lantern Canopy",
+                        "category": "Street & Urban",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Hundreds of pastel lanterns float above a city walkway.",
+                        "src": "./street-06.webp"
+            },
+            {
+                        "id": 30,
+                        "title": "Through the Wooden Bridge",
+                        "category": "Taiwan Diaries",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Looking through the slatted bridge frame toward white rails and distant mountains.",
+                        "src": "./taiwan-06.webp"
+            },
+            {
+                        "id": 31,
+                        "title": "The Library Smile",
+                        "category": "Graduation & Academic",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Cap on, book open, green lamp glowing — graduation day in the place where it was earned.",
+                        "src": "./graduation-07.webp"
+            },
+            {
+                        "id": 32,
+                        "title": "Color Against the Green",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A patchwork-bright shirt against deep green vines, sunlight catching one side of her face.",
+                        "src": "./portrait-07.webp"
+            },
+            {
+                        "id": 33,
+                        "title": "Elder Couple in Hanbok",
+                        "category": "Events & Culture",
+                        "location": "Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "An older couple walks arm in arm in hanbok, sharing one pink umbrella.",
+                        "src": "./events-07.webp"
+            },
+            {
+                        "id": 34,
+                        "title": "Jiufen Lanterns",
+                        "category": "Street & Urban",
+                        "location": "Jiufen, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Red lanterns climb the teahouse facades of Jiufen's old street in the mist.",
+                        "src": "./street-07.webp"
+            },
+            {
+                        "id": 35,
+                        "title": "Batik on Campus Roads",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "Javanese batik and blangkon on a Taiwan campus road — home carried across the sea.",
+                        "src": "./portrait-08.webp"
+            },
+            {
+                        "id": 36,
+                        "title": "Navy Dress, Green Path",
+                        "category": "Portrait & Couple",
+                        "location": "National Dong Hwa University, Hualien, Taiwan",
+                        "camera": "Fujifilm X-Series",
+                        "exif": "—",
+                        "story": "A navy dress and a glance back over the shoulder on the shaded campus path.",
+                        "src": "./portrait-09.webp"
             }
-        ];
+];
 
         // =========================================================================
         // 2. RENDER GALLERY & CATEGORY FILTERING
@@ -537,6 +854,7 @@
             document.getElementById('lb-location').textContent = photo.location;
             document.getElementById('lb-camera').textContent = photo.camera;
             document.getElementById('lb-exif').textContent = photo.exif;
+            document.getElementById('lb-exif-row').style.display = (photo.exif && photo.exif !== '—') ? '' : 'none';
             lightbox.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
