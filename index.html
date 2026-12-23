@@ -270,13 +270,12 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
             <div>
                 <h2 class="font-serif text-3xl md:text-4xl text-white mb-2">Selected Works</h2>
-                <p class="text-warmgray text-sm">36 selected works up front, and the full 108-photograph archive in the collage below. Click any photograph to view it larger with its story and location.</p>
+                <p class="text-warmgray text-sm">Browse one story at a time — choose a category above. 36 selected works and the full 108-photograph archive in the collage below; click any photograph to view it larger with its story and location.</p>
             </div>
 
             <!-- Category Filter Tabs -->
             <div id="filter-buttons" class="flex flex-wrap gap-2">
-                <button data-filter="All" class="filter-btn active px-4 py-2 text-xs uppercase tracking-widest bg-white text-obsidian font-medium transition">All</button>
-                <button data-filter="Graduation & Academic" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Graduation & Academic</button>
+                <button data-filter="Graduation & Academic" class="filter-btn active px-4 py-2 text-xs uppercase tracking-widest bg-white text-obsidian font-medium transition">Graduation & Academic</button>
                 <button data-filter="Portrait & Couple" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Portrait & Couple</button>
                 <button data-filter="Events & Culture" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Events & Culture</button>
                 <button data-filter="Street & Urban" class="filter-btn px-4 py-2 text-xs uppercase tracking-widest bg-charcoal text-warmgray hover:text-white border border-slateborder transition">Street & Urban</button>
@@ -393,7 +392,7 @@
             <!-- Package 1 -->
             <div class="bg-charcoal border border-slateborder p-8 flex flex-col justify-between hover:border-goldaccent/60 transition">
                 <div>
-                    <img src="./graduation-06.webp" alt="Graduation session at NDHU" loading="lazy" class="w-full h-44 object-cover mb-6 border border-slateborder">
+                    <img src="./graduation-03.webp" alt="Parents adjusting their daughter's graduation cap at NDHU" loading="lazy" class="w-full h-44 object-cover object-top mb-6 border border-slateborder">
                     <span class="text-xs uppercase tracking-widest text-goldaccent">01 / Milestone</span>
                     <h3 class="font-serif text-2xl text-white mt-2 mb-4">Graduation & Academic</h3>
                     <p class="mb-1"><span class="text-xs uppercase tracking-widest text-warmgray">from</span> <span class="font-serif text-3xl text-goldaccent">NT$3,800</span></p>
@@ -418,7 +417,7 @@
                     Popular
                 </div>
                 <div>
-                    <img src="./portrait-02.webp" alt="Couple portrait under the vine tunnel" loading="lazy" class="w-full h-44 object-cover mb-6 border border-slateborder">
+                    <img src="./portrait-02.webp" alt="Couple portrait under the vine tunnel" loading="lazy" class="w-full h-44 object-cover object-top mb-6 border border-slateborder">
                     <span class="text-xs uppercase tracking-widest text-goldaccent">02 / Editorial</span>
                     <h3 class="font-serif text-2xl text-white mt-2 mb-4">Personal & Outdoor Portrait</h3>
                     <p class="mb-1"><span class="text-xs uppercase tracking-widest text-warmgray">from</span> <span class="font-serif text-3xl text-goldaccent">NT$3,500</span></p>
@@ -440,7 +439,7 @@
             <!-- Package 3 -->
             <div class="bg-charcoal border border-slateborder p-8 flex flex-col justify-between hover:border-goldaccent/60 transition">
                 <div>
-                    <img src="./events-04.webp" alt="Cultural event documentation" loading="lazy" class="w-full h-44 object-cover mb-6 border border-slateborder">
+                    <img src="./events-04.webp" alt="Cultural event documentation" loading="lazy" class="w-full h-44 object-cover object-top mb-6 border border-slateborder">
                     <span class="text-xs uppercase tracking-widest text-goldaccent">03 / Coverage</span>
                     <h3 class="font-serif text-2xl text-white mt-2 mb-4">Events & Documentation</h3>
                     <p class="mb-1"><span class="text-xs uppercase tracking-widest text-warmgray">from</span> <span class="font-serif text-3xl text-goldaccent">NT$4,500</span></p>
@@ -1673,7 +1672,7 @@
         const galleryGrid = document.getElementById('gallery-grid');
         const filterBtns = document.querySelectorAll('.filter-btn');
 
-        function renderGallery(filter = 'All') {
+        function renderGallery(filter = 'Graduation & Academic') {
             galleryGrid.innerHTML = '';
             const filtered = filter === 'All' 
                 ? photoPortfolio 
@@ -1699,7 +1698,7 @@
 
         const archiveGrid = document.getElementById('archive-grid');
         const archiveCount = document.getElementById('archive-count');
-        function renderArchive(filter = 'All') {
+        function renderArchive(filter = 'Graduation & Academic') {
             archiveGrid.innerHTML = '';
             const filtered = filter === 'All'
                 ? archivePortfolio
