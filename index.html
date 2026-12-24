@@ -79,12 +79,12 @@ header.site{position:sticky;top:0;z-index:40;background:rgba(255,251,247,.96);ba
 .finder select,.finder input{width:100%;border:none;background:transparent;font:inherit;font-size:14.5px;color:var(--body);padding:2px 0;outline:none}
 .finder .btn{border-radius:99px;padding:0 30px}
 .hero-note{margin-top:18px;font-size:14px;color:var(--muted)}
-.mosaic{margin-top:46px;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;text-align:left}
-.mosaic figure{position:relative;overflow:hidden;border-radius:var(--radius)}
+.mosaic{margin-top:46px;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;text-align:left;height:540px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:var(--radius);min-height:0}
 .mosaic figure:first-child{grid-row:span 2}
 .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .mosaic figure:hover img{transform:scale(1.04)}
-.mosaic .big{aspect-ratio:4/3.1}
+.mosaic .big{height:100%}
 .mosaic figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,251,247,.95);border-radius:14px;padding:11px 16px;max-width:330px}
 .mosaic figcaption strong{display:block;color:var(--ink);font-size:15px;line-height:1.35}
 .mosaic figcaption span{font-size:13px;color:var(--muted)}
@@ -227,7 +227,7 @@ footer p{font-size:13.5px;color:var(--muted);margin-top:4px}
 .lb-meta div{display:flex;justify-content:space-between;gap:18px}
 .lb-meta span:first-child{color:var(--muted)}
 .lb-meta span:last-child{color:var(--ink);font-weight:700;text-align:right}
-.lb-close{position:absolute;top:20px;right:24px;color:#fff;font-size:38px;line-height:1;padding:6px 12px}
+.lb-close{position:absolute;top:max(18px,calc(50% - 44vh));right:max(18px,calc(50% - 580px));z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,251,247,.14);border:1px solid rgba(255,251,247,.35);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -245,8 +245,9 @@ footer p{font-size:13.5px;color:var(--muted);margin-top:4px}
   .finder{grid-template-columns:1fr;border-radius:24px;padding:14px;gap:4px}
   .finder .seg{border-left:none!important;border-radius:14px}
   .finder .btn{padding:14px;margin-top:8px}
-  .mosaic{grid-template-columns:1fr 1fr}
-  .mosaic figure:first-child{grid-column:span 2;grid-row:auto}
+  .mosaic{grid-template-columns:1fr 1fr;height:auto}
+  .mosaic figure{aspect-ratio:1/1}
+  .mosaic figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
   .about-grid{grid-template-columns:1fr;gap:38px}
   .lb-grid{grid-template-columns:1fr;max-height:92vh;overflow:auto}
   .lb-grid>img{max-height:52vh}
@@ -629,7 +630,7 @@ function renderGallery(filter) {
 function renderArchive(filter) {
   archiveGrid.innerHTML = '';
   const filtered = archivePortfolio.filter(p => p.category === filter);
-  archiveCount.textContent = 'Showing ' + filtered.length + ' of ' + archivePortfolio.length + ' archive photographs.';
+  archiveCount.textContent = 'Showing ' + filtered.length + ' archive photos in this story · ' + archivePortfolio.length + ' in the full archive.';
   filtered.forEach(photo => {
     const tile = document.createElement('div');
     tile.className = 'collage-item';
